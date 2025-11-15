@@ -1,0 +1,1655 @@
+categories:
+  - name: "Git - Basic"
+    description: "Essential version control commands"
+    commands:
+      - name: "Status"
+        description: "Show the working tree status"
+        command: "git status"
+        params: []
+
+      - name: "Status (short)"
+        description: "Show status in short format"
+        command: "git status -s"
+        params: []
+
+      - name: "Add all"
+        description: "Add all changes to staging area"
+        command: "git add ."
+        params: []
+
+      - name: "Add file"
+        description: "Add specific file to staging"
+        command: "git add {file}"
+        params: ["file"]
+
+      - name: "Add patch"
+        description: "Interactively stage changes"
+        command: "git add -p"
+        params: []
+
+      - name: "Commit"
+        description: "Commit staged changes with a message"
+        command: "git commit -m \"{message}\""
+        params: ["message"]
+
+      - name: "Commit (amend)"
+        description: "Amend the last commit"
+        command: "git commit --amend"
+        params: []
+
+      - name: "Commit (no verify)"
+        description: "Commit without running hooks"
+        command: "git commit -m \"{message}\" --no-verify"
+        params: ["message"]
+
+      - name: "Push"
+        description: "Push commits to remote repository"
+        command: "git push"
+        params: []
+
+      - name: "Push (force)"
+        description: "Force push to remote"
+        command: "git push --force-with-lease"
+        params: []
+
+      - name: "Pull"
+        description: "Fetch and merge changes from remote"
+        command: "git pull"
+        params: []
+
+      - name: "Pull (rebase)"
+        description: "Pull with rebase instead of merge"
+        command: "git pull --rebase"
+        params: []
+
+      - name: "Fetch"
+        description: "Download objects from remote"
+        command: "git fetch"
+        params: []
+
+      - name: "Fetch (prune)"
+        description: "Fetch and remove deleted branches"
+        command: "git fetch --prune"
+        params: []
+
+  - name: "Git - Branches"
+    description: "Branch management"
+    commands:
+      - name: "Branch list"
+        description: "List all branches"
+        command: "git branch -a"
+        params: []
+
+      - name: "Branch list (verbose)"
+        description: "List branches with last commit"
+        command: "git branch -vv"
+        params: []
+
+      - name: "Create branch"
+        description: "Create a new branch"
+        command: "git branch {branch}"
+        params: ["branch"]
+
+      - name: "Checkout"
+        description: "Switch to a branch"
+        command: "git checkout {branch}"
+        params: ["branch"]
+
+      - name: "Checkout (create)"
+        description: "Create and switch to new branch"
+        command: "git checkout -b {branch}"
+        params: ["branch"]
+
+      - name: "Switch"
+        description: "Switch to a branch (modern)"
+        command: "git switch {branch}"
+        params: ["branch"]
+
+      - name: "Switch (create)"
+        description: "Create and switch to new branch"
+        command: "git switch -c {branch}"
+        params: ["branch"]
+
+      - name: "Delete branch"
+        description: "Delete a local branch"
+        command: "git branch -d {branch}"
+        params: ["branch"]
+
+      - name: "Delete branch (force)"
+        description: "Force delete a local branch"
+        command: "git branch -D {branch}"
+        params: ["branch"]
+
+      - name: "Delete remote branch"
+        description: "Delete a remote branch"
+        command: "git push origin --delete {branch}"
+        params: ["branch"]
+
+      - name: "Rename branch"
+        description: "Rename current branch"
+        command: "git branch -m {new_name}"
+        params: ["new_name"]
+
+      - name: "Track remote branch"
+        description: "Set upstream for current branch"
+        command: "git branch --set-upstream-to=origin/{branch}"
+        params: ["branch"]
+
+  - name: "Git - History"
+    description: "View and search history"
+    commands:
+      - name: "Log"
+        description: "Show commit history"
+        command: "git log --oneline --graph --all"
+        params: []
+
+      - name: "Log (detailed)"
+        description: "Show detailed commit history"
+        command: "git log --graph --decorate --all"
+        params: []
+
+      - name: "Log (file)"
+        description: "Show commits for a file"
+        command: "git log --follow {file}"
+        params: ["file"]
+
+      - name: "Log (author)"
+        description: "Show commits by author"
+        command: "git log --author=\"{author}\""
+        params: ["author"]
+
+      - name: "Log (since)"
+        description: "Show commits since date"
+        command: "git log --since=\"{date}\""
+        params: ["date"]
+
+      - name: "Show commit"
+        description: "Show commit details"
+        command: "git show {commit}"
+        params: ["commit"]
+
+      - name: "Diff"
+        description: "Show unstaged changes"
+        command: "git diff"
+        params: []
+
+      - name: "Diff (staged)"
+        description: "Show staged changes"
+        command: "git diff --staged"
+        params: []
+
+      - name: "Diff (branches)"
+        description: "Compare two branches"
+        command: "git diff {branch1}..{branch2}"
+        params: ["branch1", "branch2"]
+
+      - name: "Blame"
+        description: "Show who changed each line"
+        command: "git blame {file}"
+        params: ["file"]
+
+  - name: "Git - Advanced"
+    description: "Advanced operations"
+    commands:
+      - name: "Stash"
+        description: "Stash current changes"
+        command: "git stash"
+        params: []
+
+      - name: "Stash (with message)"
+        description: "Stash with descriptive message"
+        command: "git stash save \"{message}\""
+        params: ["message"]
+
+      - name: "Stash list"
+        description: "List all stashes"
+        command: "git stash list"
+        params: []
+
+      - name: "Stash pop"
+        description: "Apply and remove last stash"
+        command: "git stash pop"
+        params: []
+
+      - name: "Stash apply"
+        description: "Apply stash without removing"
+        command: "git stash apply"
+        params: []
+
+      - name: "Rebase"
+        description: "Rebase current branch"
+        command: "git rebase {branch}"
+        params: ["branch"]
+
+      - name: "Rebase (interactive)"
+        description: "Interactive rebase last N commits"
+        command: "git rebase -i HEAD~{n}"
+        params: ["n"]
+
+      - name: "Rebase (continue)"
+        description: "Continue rebase after resolving"
+        command: "git rebase --continue"
+        params: []
+
+      - name: "Rebase (abort)"
+        description: "Abort current rebase"
+        command: "git rebase --abort"
+        params: []
+
+      - name: "Cherry-pick"
+        description: "Apply commit to current branch"
+        command: "git cherry-pick {commit}"
+        params: ["commit"]
+
+      - name: "Reset (soft)"
+        description: "Reset to commit, keep changes staged"
+        command: "git reset --soft {commit}"
+        params: ["commit"]
+
+      - name: "Reset (mixed)"
+        description: "Reset to commit, unstage changes"
+        command: "git reset {commit}"
+        params: ["commit"]
+
+      - name: "Reset (hard)"
+        description: "Reset to commit, discard changes"
+        command: "git reset --hard {commit}"
+        params: ["commit"]
+
+      - name: "Revert"
+        description: "Create commit that undoes changes"
+        command: "git revert {commit}"
+        params: ["commit"]
+
+      - name: "Clean"
+        description: "Remove untracked files"
+        command: "git clean -fd"
+        params: []
+
+      - name: "Reflog"
+        description: "Show reference logs"
+        command: "git reflog"
+        params: []
+
+  - name: "File System"
+    description: "Navigate and manage files"
+    commands:
+      - name: "List files"
+        description: "List directory contents with details"
+        command: "ls -lah"
+        params: []
+
+      - name: "List (by time)"
+        description: "List files sorted by modification time"
+        command: "ls -laht"
+        params: []
+
+      - name: "List (by size)"
+        description: "List files sorted by size"
+        command: "ls -lahS"
+        params: []
+
+      - name: "Change directory"
+        description: "Navigate to a directory"
+        command: "cd {path}"
+        params: ["path"]
+
+      - name: "Previous directory"
+        description: "Go to previous directory"
+        command: "cd -"
+        params: []
+
+      - name: "Home directory"
+        description: "Go to home directory"
+        command: "cd ~"
+        params: []
+
+      - name: "Parent directory"
+        description: "Go to parent directory"
+        command: "cd .."
+        params: []
+
+      - name: "Find files"
+        description: "Find files by name pattern"
+        command: "find . -name \"{pattern}\""
+        params: ["pattern"]
+
+      - name: "Find (case insensitive)"
+        description: "Find files ignoring case"
+        command: "find . -iname \"{pattern}\""
+        params: ["pattern"]
+
+      - name: "Find (by type)"
+        description: "Find files or directories only"
+        command: "find . -type {type} -name \"{pattern}\""
+        params: ["type", "pattern"]
+
+      - name: "Find (by size)"
+        description: "Find files larger than size"
+        command: "find . -size +{size}"
+        params: ["size"]
+
+      - name: "Find (modified)"
+        description: "Find files modified in last N days"
+        command: "find . -mtime -{days}"
+        params: ["days"]
+
+      - name: "Disk usage"
+        description: "Show disk space usage"
+        command: "du -sh *"
+        params: []
+
+      - name: "Disk usage (sorted)"
+        description: "Show disk usage sorted by size"
+        command: "du -sh * | sort -h"
+        params: []
+
+      - name: "Make directory"
+        description: "Create a new directory"
+        command: "mkdir -p {directory}"
+        params: ["directory"]
+
+      - name: "Remove file"
+        description: "Remove a file"
+        command: "rm {file}"
+        params: ["file"]
+
+      - name: "Remove directory"
+        description: "Remove directory recursively"
+        command: "rm -rf {path}"
+        params: ["path"]
+
+      - name: "Copy"
+        description: "Copy files or directories"
+        command: "cp -r {source} {destination}"
+        params: ["source", "destination"]
+
+      - name: "Move/Rename"
+        description: "Move or rename files"
+        command: "mv {source} {destination}"
+        params: ["source", "destination"]
+
+      - name: "Create symlink"
+        description: "Create symbolic link"
+        command: "ln -s {target} {link}"
+        params: ["target", "link"]
+
+      - name: "File permissions"
+        description: "Change file permissions"
+        command: "chmod {mode} {file}"
+        params: ["mode", "file"]
+
+      - name: "File owner"
+        description: "Change file owner"
+        command: "chown {user}:{group} {file}"
+        params: ["user", "group", "file"]
+
+      - name: "Touch file"
+        description: "Create empty file or update timestamp"
+        command: "touch {file}"
+        params: ["file"]
+
+  - name: "Network"
+    description: "Network tools and diagnostics"
+    commands:
+      - name: "Ping"
+        description: "Test network connectivity"
+        command: "ping -c 4 {host}"
+        params: ["host"]
+
+      - name: "Traceroute"
+        description: "Trace route to host"
+        command: "traceroute {host}"
+        params: ["host"]
+
+      - name: "DNS lookup"
+        description: "Query DNS records"
+        command: "dig {domain}"
+        params: ["domain"]
+
+      - name: "DNS (short)"
+        description: "Quick DNS lookup"
+        command: "dig +short {domain}"
+        params: ["domain"]
+
+      - name: "Reverse DNS"
+        description: "Reverse DNS lookup"
+        command: "dig -x {ip}"
+        params: ["ip"]
+
+      - name: "Whois"
+        description: "Domain whois information"
+        command: "whois {domain}"
+        params: ["domain"]
+
+      - name: "Curl GET"
+        description: "Make HTTP GET request"
+        command: "curl {url}"
+        params: ["url"]
+
+      - name: "Curl (verbose)"
+        description: "Verbose HTTP request"
+        command: "curl -v {url}"
+        params: ["url"]
+
+      - name: "Curl (headers)"
+        description: "Show only response headers"
+        command: "curl -I {url}"
+        params: ["url"]
+
+      - name: "Curl POST"
+        description: "Make HTTP POST request"
+        command: "curl -X POST -d '{data}' {url}"
+        params: ["data", "url"]
+
+      - name: "Curl POST (JSON)"
+        description: "POST JSON data"
+        command: "curl -X POST -H 'Content-Type: application/json' -d '{json}' {url}"
+        params: ["json", "url"]
+
+      - name: "Download file"
+        description: "Download file from URL"
+        command: "wget {url}"
+        params: ["url"]
+
+      - name: "Download (resume)"
+        description: "Resume interrupted download"
+        command: "wget -c {url}"
+        params: ["url"]
+
+      - name: "SSH"
+        description: "Connect via SSH"
+        command: "ssh {user}@{host}"
+        params: ["user", "host"]
+
+      - name: "SSH (with port)"
+        description: "SSH with custom port"
+        command: "ssh -p {port} {user}@{host}"
+        params: ["port", "user", "host"]
+
+      - name: "SSH (with key)"
+        description: "SSH with specific key"
+        command: "ssh -i {key} {user}@{host}"
+        params: ["key", "user", "host"]
+
+      - name: "SCP upload"
+        description: "Copy file to remote server"
+        command: "scp {file} {user}@{host}:{path}"
+        params: ["file", "user", "host", "path"]
+
+      - name: "SCP download"
+        description: "Copy file from remote server"
+        command: "scp {user}@{host}:{path} {local}"
+        params: ["user", "host", "path", "local"]
+
+      - name: "Local IP"
+        description: "Show local IP address"
+        command: "ifconfig | grep 'inet '"
+        params: []
+
+      - name: "Public IP"
+        description: "Show public IP address"
+        command: "curl -s ifconfig.me"
+        params: []
+
+      - name: "Open ports"
+        description: "List open ports"
+        command: "lsof -i -P | grep LISTEN"
+        params: []
+
+      - name: "Port check"
+        description: "Check if port is open"
+        command: "nc -zv {host} {port}"
+        params: ["host", "port"]
+
+      - name: "Network interfaces"
+        description: "Show network interfaces"
+        command: "ifconfig -a"
+        params: []
+
+  - name: "Process Management"
+    description: "Manage running processes"
+    commands:
+      - name: "Process list"
+        description: "Show running processes"
+        command: "ps aux"
+        params: []
+
+      - name: "Process tree"
+        description: "Show process tree"
+        command: "ps auxf"
+        params: []
+
+      - name: "Top"
+        description: "Interactive process viewer"
+        command: "top"
+        params: []
+
+      - name: "Htop"
+        description: "Better interactive process viewer"
+        command: "htop"
+        params: []
+
+      - name: "Kill process"
+        description: "Kill process by PID"
+        command: "kill -9 {pid}"
+        params: ["pid"]
+
+      - name: "Kill (graceful)"
+        description: "Gracefully terminate process"
+        command: "kill -15 {pid}"
+        params: ["pid"]
+
+      - name: "Killall"
+        description: "Kill all processes by name"
+        command: "killall {name}"
+        params: ["name"]
+
+      - name: "Find process"
+        description: "Find process by name"
+        command: "ps aux | grep {name}"
+        params: ["name"]
+
+      - name: "Process ID"
+        description: "Get PID of process by name"
+        command: "pgrep {name}"
+        params: ["name"]
+
+      - name: "Background job"
+        description: "Run command in background"
+        command: "{command} &"
+        params: ["command"]
+
+      - name: "Jobs list"
+        description: "List background jobs"
+        command: "jobs"
+        params: []
+
+      - name: "Foreground job"
+        description: "Bring job to foreground"
+        command: "fg %{job}"
+        params: ["job"]
+
+      - name: "Nohup"
+        description: "Run command immune to hangup"
+        command: "nohup {command} &"
+        params: ["command"]
+
+  - name: "Text Processing"
+    description: "Search and manipulate text"
+    commands:
+      - name: "Grep"
+        description: "Search for pattern in files"
+        command: "grep -r \"{pattern}\" {path}"
+        params: ["pattern", "path"]
+
+      - name: "Grep (case insensitive)"
+        description: "Case insensitive search"
+        command: "grep -ri \"{pattern}\" {path}"
+        params: ["pattern", "path"]
+
+      - name: "Grep (count)"
+        description: "Count matches"
+        command: "grep -rc \"{pattern}\" {path}"
+        params: ["pattern", "path"]
+
+      - name: "Grep (line numbers)"
+        description: "Show line numbers"
+        command: "grep -rn \"{pattern}\" {path}"
+        params: ["pattern", "path"]
+
+      - name: "Grep (invert)"
+        description: "Show lines NOT matching pattern"
+        command: "grep -v \"{pattern}\" {file}"
+        params: ["pattern", "file"]
+
+      - name: "Word count"
+        description: "Count lines, words, characters"
+        command: "wc {file}"
+        params: ["file"]
+
+      - name: "Line count"
+        description: "Count lines only"
+        command: "wc -l {file}"
+        params: ["file"]
+
+      - name: "Head"
+        description: "Show first N lines"
+        command: "head -n {lines} {file}"
+        params: ["lines", "file"]
+
+      - name: "Tail"
+        description: "Show last N lines"
+        command: "tail -n {lines} {file}"
+        params: ["lines", "file"]
+
+      - name: "Tail follow"
+        description: "Follow file updates in real-time"
+        command: "tail -f {file}"
+        params: ["file"]
+
+      - name: "Cat"
+        description: "Display file contents"
+        command: "cat {file}"
+        params: ["file"]
+
+      - name: "Less"
+        description: "View file with pagination"
+        command: "less {file}"
+        params: ["file"]
+
+      - name: "Sort"
+        description: "Sort lines in file"
+        command: "sort {file}"
+        params: ["file"]
+
+      - name: "Sort (reverse)"
+        description: "Sort in reverse order"
+        command: "sort -r {file}"
+        params: ["file"]
+
+      - name: "Sort (unique)"
+        description: "Sort and remove duplicates"
+        command: "sort -u {file}"
+        params: ["file"]
+
+      - name: "Unique lines"
+        description: "Remove adjacent duplicate lines"
+        command: "uniq {file}"
+        params: ["file"]
+
+      - name: "Cut columns"
+        description: "Extract columns from file"
+        command: "cut -d '{delimiter}' -f {fields} {file}"
+        params: ["delimiter", "fields", "file"]
+
+      - name: "Awk print column"
+        description: "Print specific column"
+        command: "awk '{print ${column}}' {file}"
+        params: ["column", "file"]
+
+      - name: "Sed replace"
+        description: "Replace text in file"
+        command: "sed 's/{old}/{new}/g' {file}"
+        params: ["old", "new", "file"]
+
+      - name: "Sed replace (in-place)"
+        description: "Replace text and save to file"
+        command: "sed -i '' 's/{old}/{new}/g' {file}"
+        params: ["old", "new", "file"]
+
+      - name: "Diff files"
+        description: "Compare two files"
+        command: "diff {file1} {file2}"
+        params: ["file1", "file2"]
+
+      - name: "Diff (side by side)"
+        description: "Compare files side by side"
+        command: "diff -y {file1} {file2}"
+        params: ["file1", "file2"]
+
+  - name: "Docker"
+    description: "Container management"
+    commands:
+      - name: "List containers"
+        description: "Show all containers"
+        command: "docker ps -a"
+        params: []
+
+      - name: "List (running)"
+        description: "Show running containers only"
+        command: "docker ps"
+        params: []
+
+      - name: "List images"
+        description: "Show all images"
+        command: "docker images"
+        params: []
+
+      - name: "Pull image"
+        description: "Download image from registry"
+        command: "docker pull {image}"
+        params: ["image"]
+
+      - name: "Run container"
+        description: "Run a new container"
+        command: "docker run -it {image}"
+        params: ["image"]
+
+      - name: "Run (detached)"
+        description: "Run container in background"
+        command: "docker run -d {image}"
+        params: ["image"]
+
+      - name: "Run (with ports)"
+        description: "Run with port mapping"
+        command: "docker run -p {host_port}:{container_port} {image}"
+        params: ["host_port", "container_port", "image"]
+
+      - name: "Run (with volume)"
+        description: "Run with volume mount"
+        command: "docker run -v {host_path}:{container_path} {image}"
+        params: ["host_path", "container_path", "image"]
+
+      - name: "Start container"
+        description: "Start stopped container"
+        command: "docker start {container}"
+        params: ["container"]
+
+      - name: "Stop container"
+        description: "Stop a running container"
+        command: "docker stop {container}"
+        params: ["container"]
+
+      - name: "Restart container"
+        description: "Restart a container"
+        command: "docker restart {container}"
+        params: ["container"]
+
+      - name: "Remove container"
+        description: "Remove a container"
+        command: "docker rm {container}"
+        params: ["container"]
+
+      - name: "Remove image"
+        description: "Remove an image"
+        command: "docker rmi {image}"
+        params: ["image"]
+
+      - name: "Logs"
+        description: "View container logs"
+        command: "docker logs {container}"
+        params: ["container"]
+
+      - name: "Logs (follow)"
+        description: "Follow container logs"
+        command: "docker logs -f {container}"
+        params: ["container"]
+
+      - name: "Execute in container"
+        description: "Execute command in running container"
+        command: "docker exec -it {container} {command}"
+        params: ["container", "command"]
+
+      - name: "Shell in container"
+        description: "Open shell in container"
+        command: "docker exec -it {container} /bin/bash"
+        params: ["container"]
+
+      - name: "Build image"
+        description: "Build image from Dockerfile"
+        command: "docker build -t {tag} ."
+        params: ["tag"]
+
+      - name: "Build (no cache)"
+        description: "Build without using cache"
+        command: "docker build --no-cache -t {tag} ."
+        params: ["tag"]
+
+      - name: "Inspect container"
+        description: "Show detailed container info"
+        command: "docker inspect {container}"
+        params: ["container"]
+
+      - name: "Container stats"
+        description: "Show container resource usage"
+        command: "docker stats {container}"
+        params: ["container"]
+
+      - name: "Prune containers"
+        description: "Remove all stopped containers"
+        command: "docker container prune"
+        params: []
+
+      - name: "Prune images"
+        description: "Remove unused images"
+        command: "docker image prune"
+        params: []
+
+      - name: "Prune all"
+        description: "Remove all unused resources"
+        command: "docker system prune -a"
+        params: []
+
+      - name: "Compose up"
+        description: "Start services with docker-compose"
+        command: "docker-compose up -d"
+        params: []
+
+      - name: "Compose down"
+        description: "Stop and remove containers"
+        command: "docker-compose down"
+        params: []
+
+      - name: "Compose logs"
+        description: "View compose logs"
+        command: "docker-compose logs -f"
+        params: []
+
+  - name: "Rust/Cargo"
+    description: "Rust development tools"
+    commands:
+      - name: "New project"
+        description: "Create new Rust project"
+        command: "cargo new {name}"
+        params: ["name"]
+
+      - name: "New library"
+        description: "Create new library project"
+        command: "cargo new --lib {name}"
+        params: ["name"]
+
+      - name: "Build"
+        description: "Build the project"
+        command: "cargo build"
+        params: []
+
+      - name: "Build (release)"
+        description: "Build optimized release"
+        command: "cargo build --release"
+        params: []
+
+      - name: "Run"
+        description: "Run the project"
+        command: "cargo run"
+        params: []
+
+      - name: "Run (release)"
+        description: "Run optimized build"
+        command: "cargo run --release"
+        params: []
+
+      - name: "Test"
+        description: "Run tests"
+        command: "cargo test"
+        params: []
+
+      - name: "Test (specific)"
+        description: "Run specific test"
+        command: "cargo test {test_name}"
+        params: ["test_name"]
+
+      - name: "Check"
+        description: "Check code without building"
+        command: "cargo check"
+        params: []
+
+      - name: "Clean"
+        description: "Remove build artifacts"
+        command: "cargo clean"
+        params: []
+
+      - name: "Format"
+        description: "Format code with rustfmt"
+        command: "cargo fmt"
+        params: []
+
+      - name: "Clippy"
+        description: "Run clippy linter"
+        command: "cargo clippy"
+        params: []
+
+      - name: "Add dependency"
+        description: "Add crate to Cargo.toml"
+        command: "cargo add {crate}"
+        params: ["crate"]
+
+      - name: "Update dependencies"
+        description: "Update all dependencies"
+        command: "cargo update"
+        params: []
+
+      - name: "Doc"
+        description: "Build and open documentation"
+        command: "cargo doc --open"
+        params: []
+
+      - name: "Bench"
+        description: "Run benchmarks"
+        command: "cargo bench"
+        params: []
+
+  - name: "Node.js/npm"
+    description: "Node.js package management"
+    commands:
+      - name: "Init project"
+        description: "Initialize new npm project"
+        command: "npm init -y"
+        params: []
+
+      - name: "Install"
+        description: "Install all dependencies"
+        command: "npm install"
+        params: []
+
+      - name: "Install package"
+        description: "Install specific package"
+        command: "npm install {package}"
+        params: ["package"]
+
+      - name: "Install (dev)"
+        description: "Install as dev dependency"
+        command: "npm install --save-dev {package}"
+        params: ["package"]
+
+      - name: "Install (global)"
+        description: "Install package globally"
+        command: "npm install -g {package}"
+        params: ["package"]
+
+      - name: "Uninstall"
+        description: "Remove package"
+        command: "npm uninstall {package}"
+        params: ["package"]
+
+      - name: "Update"
+        description: "Update package"
+        command: "npm update {package}"
+        params: ["package"]
+
+      - name: "Update all"
+        description: "Update all packages"
+        command: "npm update"
+        params: []
+
+      - name: "Outdated"
+        description: "Check for outdated packages"
+        command: "npm outdated"
+        params: []
+
+      - name: "Run script"
+        description: "Run npm script"
+        command: "npm run {script}"
+        params: ["script"]
+
+      - name: "Start"
+        description: "Run start script"
+        command: "npm start"
+        params: []
+
+      - name: "Test"
+        description: "Run tests"
+        command: "npm test"
+        params: []
+
+      - name: "Build"
+        description: "Run build script"
+        command: "npm run build"
+        params: []
+
+      - name: "List packages"
+        description: "List installed packages"
+        command: "npm list --depth=0"
+        params: []
+
+      - name: "Clean install"
+        description: "Clean install from lockfile"
+        command: "npm ci"
+        params: []
+
+      - name: "Audit"
+        description: "Check for vulnerabilities"
+        command: "npm audit"
+        params: []
+
+      - name: "Audit fix"
+        description: "Fix vulnerabilities automatically"
+        command: "npm audit fix"
+        params: []
+
+  - name: "Python/pip"
+    description: "Python package management"
+    commands:
+      - name: "Install package"
+        description: "Install Python package"
+        command: "pip install {package}"
+        params: ["package"]
+
+      - name: "Install (requirements)"
+        description: "Install from requirements.txt"
+        command: "pip install -r requirements.txt"
+        params: []
+
+      - name: "Install (upgrade)"
+        description: "Upgrade package to latest"
+        command: "pip install --upgrade {package}"
+        params: ["package"]
+
+      - name: "Uninstall"
+        description: "Remove package"
+        command: "pip uninstall {package}"
+        params: ["package"]
+
+      - name: "List packages"
+        description: "List installed packages"
+        command: "pip list"
+        params: []
+
+      - name: "List (outdated)"
+        description: "Show outdated packages"
+        command: "pip list --outdated"
+        params: []
+
+      - name: "Freeze"
+        description: "Generate requirements.txt"
+        command: "pip freeze > requirements.txt"
+        params: []
+
+      - name: "Show package"
+        description: "Show package information"
+        command: "pip show {package}"
+        params: ["package"]
+
+      - name: "Search"
+        description: "Search for packages"
+        command: "pip search {query}"
+        params: ["query"]
+
+      - name: "Create venv"
+        description: "Create virtual environment"
+        command: "python -m venv {name}"
+        params: ["name"]
+
+      - name: "Activate venv (Unix)"
+        description: "Activate virtual environment"
+        command: "source {name}/bin/activate"
+        params: ["name"]
+
+      - name: "Deactivate venv"
+        description: "Deactivate virtual environment"
+        command: "deactivate"
+        params: []
+
+      - name: "Run Python"
+        description: "Run Python script"
+        command: "python {script}"
+        params: ["script"]
+
+      - name: "Python version"
+        description: "Show Python version"
+        command: "python --version"
+        params: []
+
+  - name: "Kubernetes"
+    description: "Kubernetes cluster management"
+    commands:
+      - name: "Get pods"
+        description: "List all pods"
+        command: "kubectl get pods"
+        params: []
+
+      - name: "Get pods (all namespaces)"
+        description: "List pods in all namespaces"
+        command: "kubectl get pods --all-namespaces"
+        params: []
+
+      - name: "Get services"
+        description: "List services"
+        command: "kubectl get services"
+        params: []
+
+      - name: "Get deployments"
+        description: "List deployments"
+        command: "kubectl get deployments"
+        params: []
+
+      - name: "Get nodes"
+        description: "List cluster nodes"
+        command: "kubectl get nodes"
+        params: []
+
+      - name: "Describe pod"
+        description: "Show detailed pod info"
+        command: "kubectl describe pod {pod}"
+        params: ["pod"]
+
+      - name: "Pod logs"
+        description: "View pod logs"
+        command: "kubectl logs {pod}"
+        params: ["pod"]
+
+      - name: "Pod logs (follow)"
+        description: "Follow pod logs"
+        command: "kubectl logs -f {pod}"
+        params: ["pod"]
+
+      - name: "Execute in pod"
+        description: "Execute command in pod"
+        command: "kubectl exec -it {pod} -- {command}"
+        params: ["pod", "command"]
+
+      - name: "Shell in pod"
+        description: "Open shell in pod"
+        command: "kubectl exec -it {pod} -- /bin/bash"
+        params: ["pod"]
+
+      - name: "Apply manifest"
+        description: "Apply configuration from file"
+        command: "kubectl apply -f {file}"
+        params: ["file"]
+
+      - name: "Delete resource"
+        description: "Delete resource"
+        command: "kubectl delete {resource} {name}"
+        params: ["resource", "name"]
+
+      - name: "Scale deployment"
+        description: "Scale deployment replicas"
+        command: "kubectl scale deployment {deployment} --replicas={count}"
+        params: ["deployment", "count"]
+
+      - name: "Port forward"
+        description: "Forward local port to pod"
+        command: "kubectl port-forward {pod} {local_port}:{pod_port}"
+        params: ["pod", "local_port", "pod_port"]
+
+      - name: "Get contexts"
+        description: "List available contexts"
+        command: "kubectl config get-contexts"
+        params: []
+
+      - name: "Switch context"
+        description: "Switch to different context"
+        command: "kubectl config use-context {context}"
+        params: ["context"]
+
+      - name: "Set namespace"
+        description: "Set default namespace"
+        command: "kubectl config set-context --current --namespace={namespace}"
+        params: ["namespace"]
+
+  - name: "System Info"
+    description: "System information and monitoring"
+    commands:
+      - name: "System info"
+        description: "Display system information"
+        command: "uname -a"
+        params: []
+
+      - name: "OS version"
+        description: "Show OS version"
+        command: "cat /etc/os-release"
+        params: []
+
+      - name: "Disk space"
+        description: "Show disk space usage"
+        command: "df -h"
+        params: []
+
+      - name: "Memory usage"
+        description: "Display memory usage"
+        command: "free -h"
+        params: []
+
+      - name: "CPU info"
+        description: "Show CPU information"
+        command: "lscpu"
+        params: []
+
+      - name: "Uptime"
+        description: "Show system uptime"
+        command: "uptime"
+        params: []
+
+      - name: "Current user"
+        description: "Show current username"
+        command: "whoami"
+        params: []
+
+      - name: "Logged in users"
+        description: "Show logged in users"
+        command: "who"
+        params: []
+
+      - name: "Environment variables"
+        description: "Show all environment variables"
+        command: "env"
+        params: []
+
+      - name: "Path variable"
+        description: "Show PATH variable"
+        command: "echo $PATH"
+        params: []
+
+      - name: "Hostname"
+        description: "Show system hostname"
+        command: "hostname"
+        params: []
+
+      - name: "Date/Time"
+        description: "Show current date and time"
+        command: "date"
+        params: []
+
+      - name: "Calendar"
+        description: "Show calendar"
+        command: "cal"
+        params: []
+
+      - name: "System load"
+        description: "Show system load average"
+        command: "w"
+        params: []
+
+  - name: "Archives"
+    description: "Archive and compression"
+    commands:
+      - name: "Tar create"
+        description: "Create tar archive"
+        command: "tar -czf {archive}.tar.gz {files}"
+        params: ["archive", "files"]
+
+      - name: "Tar extract"
+        description: "Extract tar archive"
+        command: "tar -xzf {archive}.tar.gz"
+        params: ["archive"]
+
+      - name: "Tar list"
+        description: "List archive contents"
+        command: "tar -tzf {archive}.tar.gz"
+        params: ["archive"]
+
+      - name: "Zip create"
+        description: "Create zip archive"
+        command: "zip -r {archive}.zip {files}"
+        params: ["archive", "files"]
+
+      - name: "Unzip"
+        description: "Extract zip archive"
+        command: "unzip {archive}.zip"
+        params: ["archive"]
+
+      - name: "Unzip (list)"
+        description: "List zip contents"
+        command: "unzip -l {archive}.zip"
+        params: ["archive"]
+
+      - name: "Gzip compress"
+        description: "Compress file with gzip"
+        command: "gzip {file}"
+        params: ["file"]
+
+      - name: "Gunzip"
+        description: "Decompress gzip file"
+        command: "gunzip {file}.gz"
+        params: ["file"]
+
+  - name: "Tmux"
+    description: "Terminal multiplexer"
+    commands:
+      - name: "New session"
+        description: "Start new tmux session"
+        command: "tmux new -s {name}"
+        params: ["name"]
+
+      - name: "List sessions"
+        description: "List all tmux sessions"
+        command: "tmux ls"
+        params: []
+
+      - name: "Attach session"
+        description: "Attach to existing session"
+        command: "tmux attach -t {name}"
+        params: ["name"]
+
+      - name: "Kill session"
+        description: "Kill tmux session"
+        command: "tmux kill-session -t {name}"
+        params: ["name"]
+
+      - name: "Detach"
+        description: "Detach from current session"
+        command: "Ctrl+b d"
+        params: []
+
+      - name: "New window"
+        description: "Create new window"
+        command: "Ctrl+b c"
+        params: []
+
+      - name: "Next window"
+        description: "Switch to next window"
+        command: "Ctrl+b n"
+        params: []
+
+      - name: "Split horizontal"
+        description: "Split pane horizontally"
+        command: "Ctrl+b %"
+        params: []
+
+      - name: "Split vertical"
+        description: "Split pane vertically"
+        command: "Ctrl+b \""
+        params: []
+
+  - name: "Shell & History"
+    description: "Command history and shell utilities"
+    commands:
+      - name: "History"
+        description: "Show command history"
+        command: "history"
+        params: []
+
+      - name: "History (last N)"
+        description: "Show last N commands"
+        command: "history {n}"
+        params: ["n"]
+
+      - name: "History | grep"
+        description: "Search in command history"
+        command: "history | grep \"{pattern}\""
+        params: ["pattern"]
+
+      - name: "Clear history"
+        description: "Clear command history"
+        command: "history -c"
+        params: []
+
+      - name: "Repeat last command"
+        description: "Execute previous command"
+        command: "!!"
+        params: []
+
+      - name: "Repeat command N"
+        description: "Execute command number N from history"
+        command: "!{n}"
+        params: ["n"]
+
+      - name: "Repeat last with string"
+        description: "Execute last command starting with string"
+        command: "!{string}"
+        params: ["string"]
+
+      - name: "Show aliases"
+        description: "List all defined aliases"
+        command: "alias"
+        params: []
+
+      - name: "Create alias"
+        description: "Create command alias"
+        command: "alias {name}='{command}'"
+        params: ["name", "command"]
+
+      - name: "Remove alias"
+        description: "Remove an alias"
+        command: "unalias {name}"
+        params: ["name"]
+
+      - name: "Which command"
+        description: "Show command location"
+        command: "which {command}"
+        params: ["command"]
+
+      - name: "Type command"
+        description: "Show command type and location"
+        command: "type {command}"
+        params: ["command"]
+
+      - name: "Whereis"
+        description: "Locate binary, source, and man page"
+        command: "whereis {command}"
+        params: ["command"]
+
+      - name: "Command help"
+        description: "Show command help"
+        command: "{command} --help"
+        params: ["command"]
+
+      - name: "Man page"
+        description: "Show manual page"
+        command: "man {command}"
+        params: ["command"]
+
+      - name: "Apropos"
+        description: "Search man pages"
+        command: "apropos {keyword}"
+        params: ["keyword"]
+
+  - name: "Grep Advanced"
+    description: "Advanced grep operations"
+    commands:
+      - name: "Grep (context)"
+        description: "Show N lines before and after match"
+        command: "grep -C {n} \"{pattern}\" {file}"
+        params: ["n", "pattern", "file"]
+
+      - name: "Grep (before context)"
+        description: "Show N lines before match"
+        command: "grep -B {n} \"{pattern}\" {file}"
+        params: ["n", "pattern", "file"]
+
+      - name: "Grep (after context)"
+        description: "Show N lines after match"
+        command: "grep -A {n} \"{pattern}\" {file}"
+        params: ["n", "pattern", "file"]
+
+      - name: "Grep (files only)"
+        description: "Show only matching filenames"
+        command: "grep -rl \"{pattern}\" {path}"
+        params: ["pattern", "path"]
+
+      - name: "Grep (exclude)"
+        description: "Exclude files matching pattern"
+        command: "grep -r --exclude=\"{exclude}\" \"{pattern}\" {path}"
+        params: ["exclude", "pattern", "path"]
+
+      - name: "Grep (exclude dir)"
+        description: "Exclude directory from search"
+        command: "grep -r --exclude-dir=\"{dir}\" \"{pattern}\" {path}"
+        params: ["dir", "pattern", "path"]
+
+      - name: "Grep (only matching)"
+        description: "Show only the matching part"
+        command: "grep -o \"{pattern}\" {file}"
+        params: ["pattern", "file"]
+
+      - name: "Grep (extended regex)"
+        description: "Use extended regular expressions"
+        command: "grep -E \"{pattern}\" {file}"
+        params: ["pattern", "file"]
+
+      - name: "Grep (perl regex)"
+        description: "Use Perl-compatible regex"
+        command: "grep -P \"{pattern}\" {file}"
+        params: ["pattern", "file"]
+
+      - name: "Grep (whole word)"
+        description: "Match whole words only"
+        command: "grep -w \"{word}\" {file}"
+        params: ["word", "file"]
+
+      - name: "Grep (line beginning)"
+        description: "Match at line beginning"
+        command: "grep \"^{pattern}\" {file}"
+        params: ["pattern", "file"]
+
+      - name: "Grep (line end)"
+        description: "Match at line end"
+        command: "grep \"{pattern}$\" {file}"
+        params: ["pattern", "file"]
+
+      - name: "Grep (multiple patterns)"
+        description: "Match multiple patterns (OR)"
+        command: "grep -E \"{pattern1}|{pattern2}\" {file}"
+        params: ["pattern1", "pattern2", "file"]
+
+      - name: "Grep (color)"
+        description: "Highlight matches in color"
+        command: "grep --color=auto \"{pattern}\" {file}"
+        params: ["pattern", "file"]
+
+  - name: "SCP Advanced"
+    description: "Secure copy with advanced options"
+    commands:
+      - name: "SCP (recursive)"
+        description: "Copy directory recursively"
+        command: "scp -r {source} {user}@{host}:{path}"
+        params: ["source", "user", "host", "path"]
+
+      - name: "SCP (preserve)"
+        description: "Preserve file attributes"
+        command: "scp -p {file} {user}@{host}:{path}"
+        params: ["file", "user", "host", "path"]
+
+      - name: "SCP (compress)"
+        description: "Enable compression"
+        command: "scp -C {file} {user}@{host}:{path}"
+        params: ["file", "user", "host", "path"]
+
+      - name: "SCP (limit bandwidth)"
+        description: "Limit bandwidth (KB/s)"
+        command: "scp -l {limit} {file} {user}@{host}:{path}"
+        params: ["limit", "file", "user", "host", "path"]
+
+      - name: "SCP (with port)"
+        description: "Use specific SSH port"
+        command: "scp -P {port} {file} {user}@{host}:{path}"
+        params: ["port", "file", "user", "host", "path"]
+
+      - name: "SCP (with key)"
+        description: "Use specific SSH key"
+        command: "scp -i {key} {file} {user}@{host}:{path}"
+        params: ["key", "file", "user", "host", "path"]
+
+      - name: "SCP (verbose)"
+        description: "Verbose output"
+        command: "scp -v {file} {user}@{host}:{path}"
+        params: ["file", "user", "host", "path"]
+
+      - name: "SCP (quiet)"
+        description: "Suppress progress meter"
+        command: "scp -q {file} {user}@{host}:{path}"
+        params: ["file", "user", "host", "path"]
+
+      - name: "SCP between hosts"
+        description: "Copy between two remote hosts"
+        command: "scp {user1}@{host1}:{path1} {user2}@{host2}:{path2}"
+        params: ["user1", "host1", "path1", "user2", "host2", "path2"]
+
+  - name: "Pipes & Filters"
+    description: "Common pipe combinations"
+    commands:
+      - name: "ps | grep"
+        description: "Find process by name"
+        command: "ps aux | grep {name}"
+        params: ["name"]
+
+      - name: "ls | grep"
+        description: "Filter file list"
+        command: "ls -la | grep \"{pattern}\""
+        params: ["pattern"]
+
+      - name: "cat | grep"
+        description: "Search in file content"
+        command: "cat {file} | grep \"{pattern}\""
+        params: ["file", "pattern"]
+
+      - name: "history | grep"
+        description: "Search command history"
+        command: "history | grep \"{pattern}\""
+        params: ["pattern"]
+
+      - name: "find | grep"
+        description: "Filter find results"
+        command: "find {path} | grep \"{pattern}\""
+        params: ["path", "pattern"]
+
+      - name: "sort | uniq"
+        description: "Sort and remove duplicates"
+        command: "sort {file} | uniq"
+        params: ["file"]
+
+      - name: "sort | uniq -c"
+        description: "Count unique lines"
+        command: "sort {file} | uniq -c"
+        params: ["file"]
+
+      - name: "cat | sort | uniq"
+        description: "Display unique sorted lines"
+        command: "cat {file} | sort | uniq"
+        params: ["file"]
+
+      - name: "grep | wc -l"
+        description: "Count matching lines"
+        command: "grep \"{pattern}\" {file} | wc -l"
+        params: ["pattern", "file"]
+
+      - name: "ps | wc -l"
+        description: "Count running processes"
+        command: "ps aux | wc -l"
+        params: []
+
+      - name: "ls | wc -l"
+        description: "Count files in directory"
+        command: "ls -1 | wc -l"
+        params: []
+
+      - name: "cat | head"
+        description: "Show first N lines of file"
+        command: "cat {file} | head -n {n}"
+        params: ["file", "n"]
+
+      - name: "cat | tail"
+        description: "Show last N lines of file"
+        command: "cat {file} | tail -n {n}"
+        params: ["file", "n"]
+
+      - name: "grep | cut"
+        description: "Extract columns from matches"
+        command: "grep \"{pattern}\" {file} | cut -d '{delim}' -f {fields}"
+        params: ["pattern", "file", "delim", "fields"]
+
+      - name: "grep | awk"
+        description: "Process matching lines"
+        command: "grep \"{pattern}\" {file} | awk '{print ${col}}'"
+        params: ["pattern", "file", "col"]
+
+      - name: "cat | tr"
+        description: "Translate or delete characters"
+        command: "cat {file} | tr '{set1}' '{set2}'"
+        params: ["file", "set1", "set2"]
+
+      - name: "cat | sed | grep"
+        description: "Replace then search"
+        command: "cat {file} | sed 's/{old}/{new}/g' | grep \"{pattern}\""
+        params: ["file", "old", "new", "pattern"]
+
+      - name: "ls | xargs"
+        description: "Execute command for each file"
+        command: "ls {pattern} | xargs {command}"
+        params: ["pattern", "command"]
+
+      - name: "find | xargs grep"
+        description: "Search pattern in found files"
+        command: "find {path} -name \"{name}\" | xargs grep \"{pattern}\""
+        params: ["path", "name", "pattern"]
+
+      - name: "ps | awk | xargs kill"
+        description: "Kill processes by pattern"
+        command: "ps aux | grep {pattern} | awk '{print $2}' | xargs kill"
+        params: ["pattern"]
+
+      - name: "df | sort"
+        description: "Sort disk usage"
+        command: "df -h | sort -k 5 -r"
+        params: []
+
+      - name: "du | sort -h"
+        description: "Sort directory sizes"
+        command: "du -sh * | sort -h"
+        params: []
+
+      - name: "netstat | grep"
+        description: "Filter network connections"
+        command: "netstat -an | grep \"{pattern}\""
+        params: ["pattern"]
+
+      - name: "cat | less"
+        description: "View file with pagination"
+        command: "cat {file} | less"
+        params: ["file"]
+
+      - name: "tail -f | grep"
+        description: "Follow log and filter"
+        command: "tail -f {file} | grep \"{pattern}\""
+        params: ["file", "pattern"]
